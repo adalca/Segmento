@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta name="description" content="Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets">
+    <meta name="keywords" content="segmento,segmentation,in-context,3D,volumetric,multi-label,medical,biomedical,neural-networks,imaging,training-free,multiverseg,universeg">
+    <title>Segmento</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <script src="https://kit.fontawesome.com/d3e95fa766.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/index.css">
+    <!-- TODO: add google-site-verification meta tag for Segmento -->
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NDXJV4BZ');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NDXJV4BZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="jumbotron is-centered">
+
+  <div class="desktop-only">
+    <div class="container text-center">
+      <h1>Segmento</h1>
+      <h3>Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets</h3>
+    </div>
+
+    <div class="table-like authors" style="justify-content:space-evenly;max-width:880px;margin:auto;margin-top:1em;">
+      <div>
+        <center>
+          <a href="https://halleewong.github.io/" style="font-size: larger">Hallee E. Wong</a>
+        </center>
+        <center>
+          MIT CSAIL & MGH
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://etiennepchollet.com/" style="font-size: larger">Etienne Chollet</a>
+        </center>
+        <center>
+          MGH
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://www.neeldey.com/" style="font-size: larger">Neel Dey</a>
+        </center>
+        <center>
+          MGH, HMS
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://ahoopes.github.io/" style="font-size: larger">Andrew Hoopes</a>
+        </center>
+        <center>
+          MIT CSAIL & MGH
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://people.csail.mit.edu/guttag/" style="font-size: larger">John Guttag</a>
+        </center>
+        <center>
+          MIT CSAIL
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="http://www.mit.edu/~adalca/" style="font-size: larger">Adrian V. Dalca</a>
+        </center>
+        <center>
+          MIT CSAIL & MGH, HMS
+        </center>
+      </div>
+    </div>
+
+    <!-- TODO: add venue once known
+    <div class="container text-center">
+      <h3 style="font-weight: bold; color: #f79646"> VENUE 2027 </h3>
+    </div>
+    -->
+  </div>
+
+  <div class="mobile-only">
+    <div class="container text-center">
+      <h1 style="font-size:13vw">Segmento</h1>
+      <h3>Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets</h3>
+    </div>
+
+    <div class="table-like authors" style="justify-content:space-evenly;max-width:880px;margin:auto;margin-top:1em;">
+      <div>
+        <center>
+          <a href="https://halleewong.github.io/" style="font-size: larger">Hallee E. Wong</a>
+        </center>
+        <center>
+          MIT CSAIL & MGH
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://etiennepchollet.com/" style="font-size: larger">Etienne Chollet</a>
+        </center>
+        <center>
+          MGH
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://www.neeldey.com/" style="font-size: larger">Neel Dey</a>
+        </center>
+        <center>
+          MGH, HMS
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://ahoopes.github.io/" style="font-size: larger">Andrew Hoopes</a>
+        </center>
+        <center>
+          MIT CSAIL & MGH
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="https://people.csail.mit.edu/guttag/" style="font-size: larger">John Guttag</a>
+        </center>
+        <center>
+          MIT CSAIL
+        </center>
+      </div>
+      <div>
+        <center>
+          <a href="http://www.mit.edu/~adalca/" style="font-size: larger">Adrian V. Dalca</a>
+        </center>
+        <center>
+          MIT CSAIL & MGH, HMS
+        </center>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container is-centered">
+        <div class="row text-center">
+         
+        <!-- TODO: update with arXiv link -->
+        <a href="http://segmento.csail.mit.edu/" target="_blank">
+            <button class="button-link">
+            <i class="fa-regular fa-file-lines fa-lg" style="color: #ffffff;"></i>
+            &nbsp;Paper
+        </button>
+        </a>
+
+        <a href="https://github.com/halleewong/Segmento" target="_blank">
+        <button class="button-link">
+            <i class="fa-brands fa-github fa-lg" style="color: #ffffff;"></i>
+            &nbsp;Code
+        </button>
+        </a>
+    </div>
+</div>
+
+<br>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="text-center ">Overview</h2>
+    <hr/>
+    <p>
+      <b>Segmento is a 3D multi-label training-free segmentation tool that is broadly applicable to diverse biomedical image segmentation tasks.</b> 
+      Given a <i>context</i> set of annotated examples (either with dense masks or scribbles), Segmento performs multi-label segmentation on new images.
+      Segmento is flexible to variable context set sizes and numbers of labels.
+    </p>
+    <div class="columns is-centered">
+      <div class="column teaser-column">
+        <br>
+        <img src="assets/teaser.png" alt="overview of the segmento system" style="display: block; margin: 0 auto;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="text-center ">Abstract</h2>
+    <hr/>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <p>
+          Biomedical scientists routinely image organisms, structures, and pathologies that are not represented in existing datasets or encountered during the training of segmentation foundation models. Consequently, these models often perform poorly on such data and require adaptation. While annotating a handful of volumes for finetuning is often feasible, retraining itself demands substantial compute and, crucially, machine learning expertise that most biomedical scientists lack. 
+          <br>
+          <br>
+          We present <b>Segmento</b>, a system that segments multiple labels in new 3D biomedical datasets given only a few annotated examples, without requiring task-specific training. Segmento uses cross-attention to compare voxel-wise representations of a target volume with those of annotated context regions, reusing features across labels in a single pass. To generalize to new imaging datasets, we train on a broad aggregation of volumetric biomedical datasets and develop a data engine that synthesizes new segmentation tasks. Segmento generalizes across organisms, imaging modalities, anatomical structures, and abnormalities, substantially outperforming existing methods on unseen datasets and accelerating labeling workflows. 
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="text-center ">Method</h2>
+    <hr/>
+    <p>
+      <b>First</b>, the feature extractor is used to generate spatial features for the target volume and each of the context volumes. 
+      <b>Second</b>, a segmentation head predicts logits per label for each voxel in the target volume using the target features and randomly sampled context features. 
+    </p>
+    <div class="columns is-centered">
+      <div class="column">
+        <br>
+        <img src="assets/method.png" alt="segmento method overview" style="display: block; margin: 0 auto;">
+      </div>
+    </div>
+    <br>
+    <p>
+      The segmentation head performs cross-attention between a query target feature and the sampled context features; all target features are processed in parallel. 
+      <b>Lastly</b>, we apply a softmax across the K predicted logits to produce normalized predictions.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="text-center ">Evaluation</h2>
+    <hr/>
+    <p>
+      <b>Segmento produces higher Dice predictions than the in-context segmentation baselines</b> on average across 13 datasets unseen during training. 
+      We evaluate Segmento using the best number of context points per label selected for each context size using the validation data.
+    </p>
+    <div class="columns is-centered">
+      <div class="column is-two-thirds">
+        <br>
+        <img src="assets/main-results.png" alt="dice score vs. context set size for segmento and baselines" style="display: block; margin: 0 auto;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="text-center ">Visualization</h2>
+    <hr/>
+    <p>
+      <b>Segmento performs new multi-label tasks on unseen anatomy and segments pathology whose location and size vary across scans.</b>
+      We show results on representative test examples with a context size of 8.
+    </p>
+    <br>
+    <p>
+      <b>Multi-label segmentation on unseen species and anatomy.</b>
+      Rows: (1) uterus segmentation in T2 MRI of patients with endometriosis, (2) orbital structures on T2 MRI, (3) mouse organ segmentation on &mu;CT, (4) ant brain segmentation on &mu;CT.
+    </p>
+    <div class="columns is-centered">
+      <div class="column">
+        <br>
+        <img src="assets/predictions-multi-label.png" alt="examples of multi-label predictions from segmento and baselines" style="display: block; margin: 0 auto;">
+      </div>
+    </div>
+    <br>
+    <p>
+      <b>Pathology segmentation.</b>
+      Top: resection cavity segmentation on T1 MRI. Bottom: adrenal tumor segmentation on CT.
+    </p>
+    <div class="columns is-centered">
+      <div class="column">
+        <br>
+        <img src="assets/predictions-pathology.png" alt="examples of pathology predictions from segmento and baselines" style="display: block; margin: 0 auto;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section">
+  <div class="container is-max-desktop">
+    <h2 class="text-center ">Citation</h2>
+    <hr/>
+    <p>If you find our work or any of our materials useful, please cite our paper:</p>
+    <!-- TODO: update citation once the paper is on arXiv -->
+    <div class="alert alert-light citation">
+        @article{wong2026segmento,<br>
+          &nbsp;&nbsp;title={Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets},<br>
+          &nbsp;&nbsp;author={Hallee E. Wong and Etienne Chollet and Neel Dey and Andrew Hoopes and John Guttag and Adrian V. Dalca},<br>
+          &nbsp;&nbsp;journal={arXiv preprint},<br>
+          &nbsp;&nbsp;year={2026},<br>
+    }
+    </div>
+  </div>
+</div>
+
+
+<div style="text-align: center;">
+  <a href="https://accessibility.mit.edu/">Accessibility</a>
+</div>
+<br>
+
+</body>
+</html>
