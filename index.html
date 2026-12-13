@@ -219,17 +219,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <b>First</b>, the feature extractor is used to generate spatial features for the target volume and each of the context volumes. 
       <b>Second</b>, a segmentation head predicts logits per label for each voxel in the target volume using the target features and randomly sampled context features. 
     </p>
-    <div class="columns is-centered">
-      <div class="column">
-        <br>
-        <img src="assets/method.png" alt="segmento method overview" style="display: block; margin: 0 auto;">
-      </div>
-    </div>
-    <br>
     <p>
       The segmentation head performs cross-attention between a query target feature and the sampled context features; all target features are processed in parallel. 
       <b>Lastly</b>, we apply a softmax across the K predicted logits to produce normalized predictions.
     </p>
+    <div class="columns is-centered">
+      <div class="column">
+        <br>
+        <!-- Animated method overview. Layers are built from the paper figure
+             (Dropbox: 2027 CVPR/figures/web_animation); step order follows the thesis slide.
+             Without JS, all layers are visible = the full static figure. -->
+        <figure class="method-anim" id="method-anim" aria-label="Animated Segmento method overview">
+          <div class="method-anim-stage" style="aspect-ratio:4042/2287">
+            <div class="method-anim-top">
+              <img class="method-anim-base" src="assets/method_animation/layer00.webp?v=4ca15380" width="4042" height="2287" alt="Segmento method overview: a feature extractor encodes the target and context volumes; per-label context features and target features go through a cross-attention segmentation head to predict per-label logits, followed by a softmax for the multi-label prediction.">
+              <img class="method-anim-layer" data-layer="1" src="assets/method_animation/layer01.webp?v=06207d2c" alt="" style="left:8.981%;top:0.044%;width:24.889%">
+              <img class="method-anim-layer" data-layer="2" src="assets/method_animation/layer02.webp?v=ce34a367" alt="" style="left:33.845%;top:0.525%;width:20.015%">
+              <img class="method-anim-layer" data-layer="3" src="assets/method_animation/layer03.webp?v=ecfb376e" alt="" style="left:53.389%;top:0.525%;width:28.080%">
+              <img class="method-anim-layer" data-layer="4" src="assets/method_animation/layer04.webp?v=2f054eda" alt="" style="left:43.716%;top:42.807%;width:55.789%">
+              <img class="method-anim-layer" data-layer="5" src="assets/method_animation/layer05.webp?v=02bfcd9e" alt="" style="left:90.772%;top:3.673%;width:8.758%">
+            </div>
+            <img class="method-anim-layer" data-layer="6" src="assets/method_animation/layer06.webp?v=803a2003" alt="" style="left:0.000%;top:67.206%;width:100.000%">
+            <img class="method-anim-layer" data-layer="7" src="assets/method_animation/layer07.webp?v=05f70b61" alt="" style="left:1.534%;top:70.660%;width:44.607%">
+            <img class="method-anim-layer" data-layer="8" src="assets/method_animation/layer08.webp?v=aa8f8304" alt="" style="left:26.769%;top:70.310%;width:60.416%">
+            <img class="method-anim-layer" data-layer="9" src="assets/method_animation/layer09.webp?v=79adf027" alt="" style="left:88.323%;top:73.502%;width:10.465%">
+          </div>
+          <figcaption class="method-anim-caption" aria-live="polite"></figcaption>
+          <div class="method-anim-controls" hidden>
+            <button type="button" class="method-anim-btn" data-action="prev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2v14H7zM19 5v14l-9-7z"/></svg></button>
+            <button type="button" class="method-anim-btn" data-action="play" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+            <button type="button" class="method-anim-btn" data-action="next" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h2v14h-2zM5 5v14l9-7z"/></svg></button>
+            <div class="method-anim-dots" role="group" aria-label="Jump to step"></div>
+            <span class="method-anim-count" aria-hidden="true"></span>
+          </div>
+        </figure>
+        <script src="js/method-animation.js?v=a955caa7" defer></script>
+      </div>
+    </div>
   </div>
 </section>
 

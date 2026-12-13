@@ -252,3 +252,96 @@ max-width: 50%;
 margin: 0;
 padding: 10px 4px;
 }
+
+/* ---------- Animated method overview (js/method-animation.js) ---------- */
+.method-anim {
+  margin: 0 auto;
+  max-width: 100%;
+}
+.method-anim-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.method-anim-base {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.method-anim-layer {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  transition: opacity 0.35s ease;
+}
+.method-anim-layer.is-off { opacity: 0; }
+.method-anim-top {
+  position: relative;
+  transition: opacity 0.35s ease;
+}
+/* Dims the top panel while the segmentation head is shown. Fading the layers (rather than
+   covering them with a white box) keeps the transparent figure clean on any page background.
+   0.4 opacity over white == the 60% white overlay in overview_animated.pptx. */
+.method-anim-top.is-dimmed { opacity: 0.4; }
+
+.method-anim-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.method-anim-controls[hidden] { display: none; }
+.method-anim-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #c9d3e6;
+  background: #fff;
+  color: #4472c4;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.method-anim-btn:hover { background: #eef2fa; border-color: #4472c4; }
+.method-anim-btn:focus-visible { outline: 2px solid #4472c4; outline-offset: 2px; }
+.method-anim-btn:disabled { opacity: 0.4; cursor: default; background: #fff; border-color: #c9d3e6; }
+.method-anim-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 6px;
+}
+.method-anim-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: #d5dceb;
+  cursor: pointer;
+}
+.method-anim-dot.is-done { background: #9db3df; }
+.method-anim-dot.is-current { background: #4472c4; transform: scale(1.25); }
+.method-anim-dot:focus-visible { outline: 2px solid #4472c4; outline-offset: 2px; }
+.method-anim-count {
+  font-size: 0.85em;
+  color: #6b7280;
+  min-width: 3.5em;
+  font-variant-numeric: tabular-nums;
+}
+.method-anim-caption {
+  text-align: center;
+  font-size: 0.95em;
+  color: #4a4a4a;
+  min-height: 1.6em;
+  margin-top: 12px;
+}
+@media only screen and (max-width: 768px) {
+  .method-anim-dots { display: none; }   /* keep controls on one line on phones */
+}
+.method-anim-btn svg { width: 16px; height: 16px; fill: currentColor; }
