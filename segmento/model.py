@@ -95,9 +95,14 @@ class Segmento(nn.Module):
         self.head = nn.Linear(dim, 1)
 
     @classmethod
-    def from_pretrained(cls, device="cuda") -> "Segmento":
-        """Pre-trained weights, downloaded from Hugging Face on first use (cached under ~/.cache/huggingface)."""
-        return cls.from_checkpoint(hf_hub_download(HF_REPO, HF_WEIGHTS, revision=HF_REVISION), device=device)
+    def from_pretrained(cls, repo_id: str = HF_REPO, revision: Optional[str] = None, device="cuda") -> "Segmento":
+        """Weights from a Hugging Face repository, downloaded on first use (cached under ~/.cache/huggingface).
+
+        `revision` defaults to HF_REVISION for the official repository, and to the latest commit for any other.
+        """
+        if revision is None and repo_id == HF_REPO:
+            revision = HF_REVISION
+        return cls.from_checkpoint(hf_hub_download(repo_id, HF_WEIGHTS, revision=revision), device=device)
 
     @classmethod
     def from_checkpoint(cls, path, device="cuda") -> "Segmento":

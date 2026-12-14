@@ -20,7 +20,7 @@ import voxel as vx
 
 from .inference import (CT_WINDOW, PERCENTILE_WINDOW, UNLABELED, Cube, filter_components, label_to_cube,
                         native_argmax, partial_label_to_cube, to_cube)
-from .model import TRAINED_NUM_POINTS, Segmento
+from .model import HF_REPO, TRAINED_NUM_POINTS, Segmento
 
 VolumeLike = Union[vx.Volume, str, os.PathLike]
 # a volume whose minimum intensity is below this looks like CT in Hounsfield units (air is about -1000 HU; other
@@ -69,9 +69,10 @@ class SegmentoPredictor:
         self._target: Optional[_Target] = None
 
     @classmethod
-    def from_pretrained(cls, device="cuda", ct: Union[bool, str] = "auto") -> "SegmentoPredictor":
-        """The pre-trained weights, downloaded from Hugging Face on first use."""
-        return cls(Segmento.from_pretrained(device=device), ct=ct)
+    def from_pretrained(cls, repo_id: str = HF_REPO, revision: Optional[str] = None, device="cuda",
+                        ct: Union[bool, str] = "auto") -> "SegmentoPredictor":
+        """Weights from a Hugging Face repository, downloaded on first use (see `Segmento.from_pretrained`)."""
+        return cls(Segmento.from_pretrained(repo_id, revision=revision, device=device), ct=ct)
 
     @classmethod
     def from_checkpoint(cls, path, device="cuda", ct: Union[bool, str] = "auto") -> "SegmentoPredictor":
