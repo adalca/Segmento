@@ -1,8 +1,12 @@
+<a href=https://arxiv.org/abs/2612.18696><img src="https://img.shields.io/badge/arxiv-2612.18696-orange?logo=arxiv&logoColor=white"/></a>
+<a href=https://huggingface.co/halleewong/segmento><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fhalleewong%2Fsegmento%3Fexpand%255B%255D%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20downloads&logo=huggingface&color=blue"/></a>
+<a href=https://github.com/halleewong/Segmento/blob/main/LICENSE><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"/></a>
+
 # Segmento
 
-### [Project Page](https://segmento.csail.mit.edu) | [Paper](https://arxiv.org/abs/2612.18696)
+### [Paper](https://arxiv.org/abs/2612.18696) | [Project Page](https://segmento.csail.mit.edu) | [Demo](https://segmento.csail.mit.edu/#demo) 
 
-Official implementation of Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets
+Official implementation of **Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets**
 
 [Hallee E. Wong](https://halleewong.github.io/), [Etienne Chollet](https://etiennepchollet.com/), [Neel Dey](https://www.neeldey.com/), [Andrew Hoopes](https://ahoopes.github.io/), [John Guttag](https://people.csail.mit.edu/guttag/), [Adrian V. Dalca](http://www.mit.edu/~adalca/)
 
