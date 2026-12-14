@@ -1,0 +1,40 @@
+{
+  "name": "NasalSeg",
+  "description": "Head CT, 5 labels",
+  "source": "https://doi.org/10.5281/zenodo.13893419",
+  "license": "CC BY 4.0",
+  "labels": {
+    "1": "right maxillary sinus",
+    "2": "left maxillary sinus",
+    "3": "right nasal cavity",
+    "4": "left nasal cavity",
+    "5": "nasopharynx"
+  },
+  "contexts": [
+    {
+      "name": "P076",
+      "image": "P076_image.nii.gz",
+      "label": "P076_label.nii.gz"
+    },
+    {
+      "name": "P105",
+      "image": "P105_image.nii.gz",
+      "label": "P105_label.nii.gz"
+    },
+    {
+      "name": "P015",
+      "image": "P015_image.nii.gz",
+      "label": "P015_label.nii.gz"
+    },
+    {
+      "name": "P068",
+      "image": "P068_image.nii.gz",
+      "label": "P068_label.nii.gz"
+    }
+  ],
+  "target": {
+    "name": "P085",
+    "image": "P085_image.nii.gz",
+    "label": "P085_label.nii.gz"
+  }
+}
