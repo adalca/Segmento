@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "segmento"
+version = "0.1.0"
+description = "Flexible in-context segmentation of 3D biomedical imaging datasets"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Hallee E. Wong" },
+    { name = "Etienne Chollet" },
+    { name = "Neel Dey" },
+    { name = "Andrew Hoopes" },
+    { name = "John Guttag" },
+    { name = "Adrian V. Dalca" },
+]
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.1",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "voxel>=0.5.0",
+    "nibabel",
+    "pynrrd",
+    "safetensors",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+vtk = ["vtk"]
+
+[project.urls]
+Homepage = "https://segmento.csail.mit.edu"
+Repository = "https://github.com/halleewong/Segmento"
+Paper = "https://arxiv.org/abs/2612.18696"
+
+[tool.setuptools]
+packages = ["segmento"]
