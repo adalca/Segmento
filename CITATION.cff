@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you find our work or any of our materials useful, please cite our paper."
+title: "Segmento"
+license: Apache-2.0
+repository-code: "https://github.com/halleewong/Segmento"
+url: "https://segmento.csail.mit.edu"
+authors:
+  - family-names: Wong
+    given-names: Hallee E.
+  - family-names: Chollet
+    given-names: Etienne
+  - family-names: Dey
+    given-names: Neel
+  - family-names: Hoopes
+    given-names: Andrew
+  - family-names: Guttag
+    given-names: John
+  - family-names: Dalca
+    given-names: Adrian V.
+preferred-citation:
+  type: article
+  title: "Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets"
+  authors:
+    - family-names: Wong
+      given-names: Hallee E.
+    - family-names: Chollet
+      given-names: Etienne
+    - family-names: Dey
+      given-names: Neel
+    - family-names: Hoopes
+      given-names: Andrew
+    - family-names: Guttag
+      given-names: John
+    - family-names: Dalca
+      given-names: Adrian V.
+  journal: "arXiv preprint arXiv:2612.18696"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.18696"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.18696"
