@@ -87,6 +87,18 @@
 .demo-button.is-light:hover { border-color: #4472c4; color: #363636; }
 .demo-button[hidden] { display: none; }
 #demo-run { width: 100%; margin-top: 4px; }
+/* the next step to take: the example button, then "Segment the target" once the example is in */
+.demo-button.is-glow:not(:disabled) {
+  border-color: #4472c4;
+  box-shadow: 0 0 0 3px rgba(68, 114, 196, 0.35), 0 0 14px rgba(68, 114, 196, 0.55);
+  animation: demo-glow 1.6s ease-in-out infinite;
+}
+@keyframes demo-glow {
+  50% { box-shadow: 0 0 0 5px rgba(68, 114, 196, 0.2), 0 0 22px rgba(68, 114, 196, 0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-button.is-glow:not(:disabled) { animation: none; }
+}
 
 .demo-settings summary {
   cursor: pointer;

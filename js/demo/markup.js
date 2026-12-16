@@ -19,7 +19,7 @@ ${title ? `<h2 class="text-center ">${title}</h2>` : ""}
     <div class="demo-block">
       <div class="demo-block-head">
         <h4>Context set</h4>
-        <button type="button" class="demo-button is-light" id="demo-example">Load the NasalSeg example</button>
+        <button type="button" class="demo-button is-light is-glow" id="demo-example">Load the NasalSeg example</button>
       </div>
       <ol class="demo-rows" id="demo-contexts"></ol>
       <button type="button" class="demo-button is-light" id="demo-add">+ Add a context</button>
@@ -34,7 +34,7 @@ ${title ? `<h2 class="text-center ">${title}</h2>` : ""}
     </div>
     <details class="demo-block demo-settings">
       <summary>Settings</summary>
-      <label>Intensities
+      <label>Image normalization
         <select id="demo-ct">
           <option value="auto" selected>Detect from the first context image</option>
           <option value="ct">CT (Hounsfield units, window -1024 to 1024)</option>
@@ -48,7 +48,7 @@ ${title ? `<h2 class="text-center ">${title}</h2>` : ""}
         <datalist id="demo-points-ticks"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></datalist>
         <div class="demo-slider-ticks" aria-hidden="true"><span>512</span><span>1024</span><span>2048</span><span>4096</span><span>8192</span></div>
       </div>
-      <label>Seed <input type="number" id="demo-seed" value="0" min="0" step="1"></label>
+      <label>Seed for sampling context points <input type="number" id="demo-seed" value="0" min="0" step="1"></label>
       <label class="demo-check"><input type="checkbox" id="demo-cc" checked> Connected-component filter</label>
     </details>
     <button type="button" class="demo-button" id="demo-run" disabled>Segment the target</button>
@@ -60,6 +60,7 @@ ${title ? `<h2 class="text-center ">${title}</h2>` : ""}
   <div class="demo-output" id="demo-output" hidden>
     <div class="demo-output-head">
       <label class="demo-control">Overlay opacity <input type="range" id="demo-opacity" min="0" max="1" step="0.05" value="0.5"></label>
+      <label class="demo-control" title="Keyboard shortcut: Space or S"><input type="checkbox" id="demo-labels" checked> Overlay <kbd>Space</kbd></label>
       <label class="demo-control"><input type="checkbox" id="demo-crosshair" checked> Crosshair</label>
     </div>
     <div class="demo-view-block" id="demo-context-block" hidden>

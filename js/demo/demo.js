@@ -184,7 +184,7 @@ function fillSelect(select, options, fallback = null) {
 
 // Names of the predictions in the target viewer's menu: numbered, with the settings that differ between them.
 function predictionNames(predictions) {
-  if (predictions.length === 1) return ["Segmento prediction"];
+  if (predictions.length === 1) return ["Prediction"];
   const sets = new Map();  // context sets, lettered in order of first use
   for (const { settings } of predictions) {
     if (!sets.has(settings.contexts)) sets.set(settings.contexts, String.fromCharCode(65 + sets.size));
@@ -228,6 +228,7 @@ function renderViews() {
     if (state.target.label) target.push(["label", "Ground truth"]);
     target.push(["image", "Image"]);
   }
+  // the target viewer starts on the image, ground truth or not (and shows each new prediction, see onMessage)
   fillSelect($("#demo-target-view"), target, "image");
   fillSelect($("#demo-context-view"), state.contexts.flatMap((c, n) => (c.image ? [[String(n), `Context ${n + 1}`]] : [])));
   showViews();
@@ -306,7 +307,7 @@ async function loadExample() {
   renderContexts();
   renderTarget();
   update();
-  $("#demo-target-view").value = "image";
+  $("#demo-target-view").value = "image";  // even if the ground truth was shown before
   showViews();
 }
 
@@ -387,12 +388,48 @@ async function checkWebGPU() {
 }
 
 $("#demo-add").addEventListener("click", () => { addContextRow(); update(); });
-$("#demo-example").addEventListener("click", () => loadExample().catch((err) => update(err.message)));
-$("#demo-run").addEventListener("click", run);
+// the glowing button is the next step: the example, then "Segment the target" once the example is in
+$("#demo-example").addEventListener("click", () => {
+  $("#demo-example").classList.remove("is-glow");
+  loadExample().then(() => $("#demo-run").classList.add("is-glow"), (err) => {
+    $("#demo-example").classList.add("is-glow");
+    update(err.message);
+  });
+});
+$("#demo-run").addEventListener("click", () => { $("#demo-run").classList.remove("is-glow"); run(); });
 $("#demo-context-view").addEventListener("change", showViews);
 $("#demo-target-view").addEventListener("change", showViews);
 $("#demo-opacity").addEventListener("input", (e) => {
   for (const v of [contextViewer, targetViewer]) v.setOpacity(Number(e.target.value));
+});
+$("#demo-labels").addEventListener("change", (e) => {
+  for (const v of [contextViewer, targetViewer]) v.setLabels(e.target.checked);
+});
+// Space or S shows or hides the segmentations while the viewers are on screen. Keys typed into a field are left to
+// it, and so are keys on a button, checkbox, link or menu reached with the keyboard (Space presses it); one focused by a
+// mouse click does not keep Space, so clicking "Segment the target" and then Space works. (:focus-visible cannot
+// tell: browsers turn it on for the focused element as soon as a key is pressed.)
+let keyboardFocus = false;
+document.addEventListener("pointerdown", () => { keyboardFocus = false; }, true);
+document.addEventListener("keydown", (e) => { if (e.key === "Tab") keyboardFocus = true; }, true);
+function viewersOnScreen() {
+  const output = $("#demo-output");
+  if (output.hidden) return false;
+  const rect = output.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight;
+}
+document.addEventListener("keydown", (e) => {
+  const space = e.key === " ";
+  if (!(space || e.key.toLowerCase() === "s") || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  if (e.target.closest("input:not([type=range]):not([type=checkbox]), textarea, [contenteditable]")) return;
+  // a menu picked from with the mouse (the viewers' Context and Target menus) keeps focus but not the keys
+  if (e.target.closest("button, a, summary, select, input[type=checkbox]") && keyboardFocus) return;
+  if (!viewersOnScreen()) return;
+  if (space) e.preventDefault();  // instead of scrolling the page
+  if (e.repeat) return;
+  const box = $("#demo-labels");
+  box.checked = !box.checked;
+  box.dispatchEvent(new Event("change"));
 });
 $("#demo-crosshair").addEventListener("change", (e) => {
   for (const v of [contextViewer, targetViewer]) v.setCrosshair(e.target.checked);

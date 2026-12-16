@@ -34,6 +34,7 @@ export class SliceViewer {
     this.colors = new Map();
     this.opacity = 0.5;
     this.crosshair = true;
+    this.labels = true;  // whether the overlay is drawn
     this.frame = null;
     this.panes = VIEWS.map((view) => {
       const pane = element("div", "viewer-pane", root);
@@ -107,6 +108,11 @@ export class SliceViewer {
     this.schedule();
   }
 
+  setLabels(on) {
+    this.labels = on;
+    this.schedule();
+  }
+
   setCrosshair(on) {
     this.crosshair = on;
     this.schedule();
@@ -157,7 +163,7 @@ export class SliceViewer {
         const g = ((data[i] - lo) / (hi - lo)) * 255;
         gray.data[o] = gray.data[o + 1] = gray.data[o + 2] = g;  // clamped by the Uint8ClampedArray
         gray.data[o + 3] = 255;
-        const color = this.overlay && this.overlay[i] !== 0 ? this.colors.get(this.overlay[i]) : null;
+        const color = this.labels && this.overlay && this.overlay[i] !== 0 ? this.colors.get(this.overlay[i]) : null;
         if (color) {
           slice[r * w + c] = this.overlay[i];
           labels.data[o] = color[0];
@@ -181,7 +187,7 @@ export class SliceViewer {
     ctx.drawImage(p.image, 0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(p.labels, 0, 0, canvas.width, canvas.height);
-    if (this.overlay) this.outline(ctx, slice, w, h, dpr);
+    if (this.labels && this.overlay) this.outline(ctx, slice, w, h, dpr);
 
     if (this.crosshair) {  // the positions of the other two views
       const x = ((w - 1 - this.cursor[view.cols] + 0.5) / w) * canvas.width;
