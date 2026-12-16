@@ -164,6 +164,13 @@ p small {
   margin: .5em .5em;
 }
 
+/* the demo page's link back to the project page: set apart from the paper, code and model links */
+.button-link.is-home,
+.button-link.is-home:hover {
+  background-color: #4472c4;
+  border-color: #4472c4;
+}
+
 .button-link svg {
   padding-top: .1em;
   padding-right: .1em;

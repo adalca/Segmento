@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta name="description" content="Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets">
+    <meta name="keywords" content="segmento,segmentation,in-context,3D,volumetric,multi-label,medical,biomedical,neural-networks,imaging,training-free,multiverseg,universeg">
+    <title>Segmento Demo</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <script src="https://kit.fontawesome.com/d3e95fa766.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/demo.css">
+    <meta name="google-site-verification" content="2A9hv3H0H0KEJg2QZfWC-1NbNqWOZxX9_dTOSwa1Ivc" />
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NDXJV4BZ');</script>
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NDXJV4BZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="jumbotron is-centered">
+  <div class="container text-center">
+    <h1><a href="../" style="color: inherit;">Segmento</a></h1>
+    <h3>Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets</h3>
+  </div>
+  <div class="text-center" style="margin-top:1em;">
+    <a href="../">
+    <button class="button-link is-home">
+        <i class="fa-solid fa-house fa-lg" style="color: #ffffff;"></i>
+        &nbsp;Project page
+    </button>
+    </a>
+    <a href="https://arxiv.org/abs/2612.18696" target="_blank">
+    <button class="button-link">
+        <i class="fa-regular fa-file-lines fa-lg" style="color: #ffffff;"></i>
+        &nbsp;Paper
+    </button>
+    </a>
+    <a href="https://github.com/halleewong/Segmento" target="_blank">
+    <button class="button-link">
+        <i class="fa-brands fa-github fa-lg" style="color: #ffffff;"></i>
+        &nbsp;Code
+    </button>
+    </a>
+    <a href="https://huggingface.co/halleewong/segmento" target="_blank">
+    <button class="button-link">
+        <span aria-hidden="true">🤗</span>
+        &nbsp;Model
+    </button>
+    </a>
+  </div>
+</div>
+
+<section class="section" id="demo" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div id="demo-root" data-title=""></div>
+    <noscript><p class="demo-status is-error">The demo needs JavaScript.</p></noscript>
+    <script>
+      // browsers do not run module scripts from file://: the demo needs a web server (python3 -m http.server)
+      if (location.protocol === "file:") document.getElementById("demo-root").innerHTML =
+        '<p class="demo-status is-error">The demo does not run from a file opened on disk: serve the site, for example with <code>python3 -m http.server</code>, and open http://localhost:8000.</p>';
+    </script>
+  </div>
+</section>
+<script type="module" src="../js/demo/demo.js"></script>
+
+</body>
+</html>

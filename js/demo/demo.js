@@ -1,12 +1,14 @@
 // The in-browser Segmento demo: inputs, running the worker, showing the result.
 
+import "./markup.js";  // first: puts the demo markup in the page
 import { readNifti, sameGrid } from "./nifti.js";
 import { SliceViewer } from "./viewer.js";
 import { diceScores } from "./volume.js";
 
 // The ONNX graphs (written by interseg3d/scripts/export_segmento_onnx.py) on Hugging Face
 const MODEL_BASE = "https://huggingface.co/halleewong/segmento/resolve/main/onnx";
-const EXAMPLE = "assets/demo/nasalseg";
+// resolved from this module, not the page, so the demo works at / and at /demo/
+const EXAMPLE = new URL("../../assets/demo/nasalseg", import.meta.url).href;
 // context points per label, one per step of the slider
 const POINTS = [512, 1024, 2048, 4096, 8192];
 const PALETTE = ["#e6194b", "#3cb44b", "#4363d8", "#f58231", "#911eb4", "#42d4f4", "#f032e6", "#469990",
