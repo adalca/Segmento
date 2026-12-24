@@ -8,7 +8,7 @@
 
 Official implementation of **Segmento: Flexible In-Context Segmentation of 3D Biomedical Imaging Datasets**
 
-[Hallee E. Wong](https://halleewong.github.io/), [Etienne Chollet](https://etiennepchollet.com/), [Neel Dey](https://www.neeldey.com/), [Andrew Hoopes](https://ahoopes.github.io/), [John Guttag](https://people.csail.mit.edu/guttag/), [Adrian V. Dalca](http://www.mit.edu/~adalca/)
+[Hallee E. Wong](https://halleewong.github.io/), [Etienne Chollet](https://etiennepchollet.com/), [Neel Dey](https://www.neeldey.com/), [Andrew Hoopes](https://ahoopes.github.io/), [John Guttag](https://people.csail.mit.edu/guttag/), [Adrian V. Dalca](https://adalca.github.io/)
 
 ## Overview
 
